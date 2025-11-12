@@ -1,26 +1,247 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+html,body,#__next {
+  height: 100%;
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #f7f7f9;
+  color: #111827;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+.navbar {
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 1px 0;
+}
+.navbar .brand {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.navbar nav a {
+  margin-left: 20px;
+  color: #111827;
+  text-decoration: none;
+}
+
+h1 {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.section {
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section h2 {
+  margin-bottom: 12px;
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  width: 80vw;
+  padding: 20px;
+  border-radius: 8px;
+  justify-items: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  margin: 0 auto;
+}
+
+.card {
+  background: rgba(47, 5, 55, 0.33);
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 6px 12px rgba(15,15,15,0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 20vw;
+  align-items: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+.card img {
+  width: 160px;
+  height: 165px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.price {
+  font-weight: 700;
+}
+.buy-btn {
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #111827;
+  color: #fff;
+  width: 100px;
+  transition: background 0.2s ease;
+}
+.buy-btn:hover {
+  background: #ffcc00;
+  color: #111827;
+}
+.small-note {
+  font-size: 0.9rem;
+  color: #6b7280;
+  text-align: center;
+}
+.about-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+.input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.submit-btn {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #111827;
+  color: white;
+}
+.submit-btn:hover {
+  background: #ffcc00;
+  color: #111827;
+}
+
+
+
+/* Men & Womens Collection page */
+
+.collection-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+  justify-items: center;
+}
+
+.product-grid .card {
+  width: 100%;
+  max-width: 260px;
+}
+
+
+.collection-card {
+  width: 220px;
+  height: 220px;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(19, 1, 1);
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.collection-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+
+
+.products-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  text-align: center;
+}
+
+
+.collection-options {
+  display: flex;
+  gap: 40px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+
+
+/* About page css  */
+.about-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.about-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.about-intro {
+  text-align: center;
+  color: #555;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.about-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 24px;
+}
+
+.about-card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  line-height: 1.6;
+}
+
+.about-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
 }
